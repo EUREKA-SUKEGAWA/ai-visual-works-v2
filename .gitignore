@@ -1,0 +1,6 @@
+Photo/*.jpg
+!Photo/clean/
+scratch_*
+*.output
+.DS_Store
+.claude/

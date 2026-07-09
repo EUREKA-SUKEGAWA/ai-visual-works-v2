@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI VISUAL WORKS — シネマティックAIアート・ポートフォリオ</title>
+<meta name="description" content="AIで生成した映画的キャラクターアートのポートフォリオ。想像を、映画のワンシーンに。ダークで没入感のあるギャラリーで作品をご覧ください。">
+<meta name="theme-color" content="#0a0a0f">
+<meta name="author" content="AI VISUAL WORKS">
+<!-- Open Graph -->
+<meta property="og:title" content="AI VISUAL WORKS — シネマティックAIアート">
+<meta property="og:description" content="AIで生成した映画的キャラクターアートのポートフォリオ。想像を、映画のワンシーンに。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="Photo/clean/Screenshot_20260224-232144_Facebook.jpg">
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI VISUAL WORKS — シネマティックAIアート">
+<meta name="twitter:description" content="AIで生成した映画的キャラクターアートのポートフォリオ。想像を、映画のワンシーンに。">
+<meta name="twitter:image" content="Photo/clean/Screenshot_20260224-232144_Facebook.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0f'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' font-weight='bold' text-anchor='middle' fill='%23e8b13a'%3EA%3C/text%3E%3C/svg%3E">
+<style>
+  :root{ --bg:#0a0a0f; --panel:#12121a; --text:#f5f5f7; --muted:#8a8a97;
+    --accent:#e8b13a; --accent-soft:#f0c96a; --accent-glow:rgba(232,177,58,.16); --accent-line:rgba(232,177,58,.55);
+    --line:rgba(255,255,255,.08); }
+  :root[data-theme="cyan"]{ --bg:#070b10; --accent:#28e0d4; --accent-soft:#6ff0e8; --accent-glow:rgba(40,224,212,.18); --accent-line:rgba(40,224,212,.55); }
+  :root[data-theme="violet"]{ --bg:#0a0810; --accent:#a855f7; --accent-soft:#c68cff; --accent-glow:rgba(168,85,247,.20); --accent-line:rgba(168,85,247,.55); }
+  :root[data-theme="copper"]{ --bg:#0c0a08; --accent:#c0764a; --accent-soft:#d99b76; --accent-glow:rgba(192,118,74,.16); --accent-line:rgba(192,118,74,.5); }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:"Segoe UI","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+    line-height:1.6; -webkit-font-smoothing:antialiased;
+    transition:background .4s ease;
+    overflow-x:hidden;
+  }
+  a{ color:inherit; text-decoration:none; }
+  .wrap{ max-width:1240px; margin:0 auto; padding:0 28px; }
+
+  /* micro-label */
+  .micro{ font-size:12px; letter-spacing:.28em; text-transform:uppercase; color:var(--muted); font-weight:600; }
+  .micro .tick{ display:inline-block; width:22px; height:1px; background:var(--accent); vertical-align:middle; margin-right:12px; }
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 28px;
+    background:rgba(10,10,15,.55); backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .logo{ font-weight:700; letter-spacing:.14em; font-size:15px; }
+  .logo b{ color:var(--accent); }
+  nav{ display:flex; gap:30px; }
+  nav a{ font-size:12.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); font-weight:600; transition:color .25s; }
+  nav a:hover{ color:var(--text); }
+  @media(max-width:560px){ nav{ gap:18px; } nav a{ font-size:11px; letter-spacing:.1em; } .wrap{ padding:0 18px; } }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative; min-height:100vh; display:flex; align-items:center;
+    background-image:
+      linear-gradient(90deg, rgba(10,10,15,.92) 0%, rgba(10,10,15,.55) 45%, rgba(10,10,15,.30) 100%),
+      linear-gradient(0deg, var(--bg) 2%, rgba(10,10,15,0) 30%, rgba(10,10,15,.4) 100%),
+      url("Photo/clean/Screenshot_20260224-232144_Facebook.jpg");
+    background-size:cover; background-position:center 22%;
+  }
+  .hero-inner{ position:relative; z-index:2; padding:120px 0 90px; max-width:720px; }
+  .hero h1{
+    font-size:clamp(2.3rem,6vw,4.4rem); font-weight:800; line-height:1.15;
+    margin:22px 0 20px; letter-spacing:.01em;
+  }
+  .hero h1 .accent{ color:var(--accent); }
+  .hero .sub{ color:var(--muted); font-size:clamp(.95rem,1.6vw,1.08rem); max-width:32em; margin-bottom:38px; }
+  .cta{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:14px 30px; font-size:13px; letter-spacing:.2em; text-transform:uppercase; font-weight:700;
+    color:var(--text); border:1px solid var(--accent-line); border-radius:2px;
+    transition:all .3s ease; background:transparent;
+  }
+  .cta:hover{ color:var(--accent-soft); box-shadow:0 0 34px var(--accent-glow); border-color:var(--accent); transform:translateY(-2px); }
+  .scroll-hint{
+    position:absolute; bottom:26px; left:50%; transform:translateX(-50%); z-index:2;
+    font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:var(--muted);
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+  }
+  .scroll-hint span{ width:1px; height:38px; background:linear-gradient(var(--accent),transparent); animation:pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse{ 0%,100%{ opacity:.35; transform:scaleY(.7);} 50%{ opacity:1; transform:scaleY(1);} }
+
+  /* ---------- SECTION TITLES ---------- */
+  section{ padding:96px 0; }
+  .sec-head{ margin-bottom:42px; }
+  .sec-head h2{ font-size:clamp(1.6rem,3.5vw,2.4rem); font-weight:800; margin-top:14px; letter-spacing:.02em; }
+  .sec-head p{ color:var(--muted); margin-top:10px; max-width:40em; }
+
+  /* ---------- BENTO ---------- */
+  .bento{
+    display:grid; gap:14px; grid-template-columns:repeat(4,1fr); grid-auto-rows:150px;
+    grid-template-areas:
+      "knight knight thunder thunder"
+      "knight knight thunder thunder"
+      "knight knight eyes    eyes"
+      "crimson crimson pain   pain"
+      "crimson crimson pain   pain"
+      "madara  madara  pain   pain"
+      "eyecu   eyecu   eyecu  eyecu";
+  }
+  .card{
+    position:relative; overflow:hidden; border-radius:10px; border:1px solid var(--line);
+    background:var(--panel); cursor:pointer;
+    transition:transform .4s ease, border-color .4s ease, box-shadow .4s ease;
+  }
+  .card img{
+    width:100%; height:100%; object-fit:cover; display:block;
+    transition:transform .7s ease; filter:saturate(.96);
+  }
+  .card:hover{ transform:translateY(-5px); border-color:var(--accent-line); box-shadow:0 14px 40px var(--accent-glow); }
+  .card:hover img{ transform:scale(1.07); }
+
+  .card .num{
+    position:absolute; top:12px; left:14px; z-index:3;
+    font-size:12px; letter-spacing:.12em; font-weight:700; color:var(--text);
+    text-shadow:0 1px 6px rgba(0,0,0,.7);
+  }
+  .card .num::before{
+    content:""; display:inline-block; width:16px; height:1px;
+    background:var(--accent); vertical-align:middle; margin-right:8px;
+  }
+  .card .ov{
+    position:absolute; left:0; right:0; bottom:0; z-index:2;
+    padding:44px 18px 16px;
+    background:linear-gradient(0deg, rgba(6,6,10,.92) 0%, rgba(6,6,10,.55) 55%, transparent 100%);
+    opacity:0; transform:translateY(10px);
+    transition:opacity .4s ease, transform .4s ease;
+  }
+  .card:hover .ov{ opacity:1; transform:translateY(0); }
+  .card .ov .t{ font-size:15px; font-weight:700; letter-spacing:.02em; }
+  .card .ov .s{ font-size:12px; color:var(--accent); margin-top:4px; letter-spacing:.04em; }
+
+  .card.knight{ grid-area:knight; } .card.thunder{ grid-area:thunder; }
+  .card.eyes{ grid-area:eyes; } .card.crimson{ grid-area:crimson; }
+  .card.pain{ grid-area:pain; } .card.madara{ grid-area:madara; }
+  .card.eyecu{ grid-area:eyecu; }
+
+  @media(max-width:900px){
+    .bento{ grid-template-columns:repeat(2,1fr); grid-template-areas:none; grid-auto-rows:190px; }
+    .card{ grid-area:auto !important; }
+    .card.eyes, .card.madara, .card.eyecu{ grid-column:span 2; }
+  }
+  @media(max-width:560px){
+    .bento{ grid-template-columns:1fr; grid-auto-rows:230px; }
+    .card.eyes, .card.madara, .card.eyecu{ grid-column:span 1; }
+  }
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  footer{ border-top:1px solid var(--line); padding:80px 0 44px; }
+  .foot-grid{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:40px; }
+  .foot-brand h3{ font-size:1.4rem; font-weight:800; letter-spacing:.04em; }
+  .foot-brand h3 b{ color:var(--accent); }
+  .foot-brand p{ color:var(--muted); margin-top:12px; max-width:26em; font-size:.95rem; }
+  .foot-links{ display:flex; flex-direction:column; gap:12px; }
+  .foot-links a{ font-size:12.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); font-weight:600; transition:color .25s; }
+  .foot-links a:hover{ color:var(--accent-soft); }
+  .copyright{ margin-top:56px; color:var(--muted); font-size:12px; letter-spacing:.08em; border-top:1px solid var(--line); padding-top:24px; }
+
+  /* ---------- THEME SWITCHER ---------- */
+  .theme-pill{
+    position:fixed; right:20px; bottom:20px; z-index:60;
+    display:flex; align-items:center; gap:12px;
+    padding:10px 16px; border-radius:100px;
+    background:rgba(18,18,26,.85); backdrop-filter:blur(12px);
+    border:1px solid var(--line);
+  }
+  .theme-pill .lbl{ font-size:10px; letter-spacing:.22em; text-transform:uppercase; color:var(--muted); font-weight:700; }
+  .theme-pill .sw{
+    width:20px; height:20px; border-radius:50%; cursor:pointer; border:2px solid transparent;
+    transition:transform .2s, border-color .2s; padding:0;
+  }
+  .theme-pill .sw:hover{ transform:scale(1.15); }
+  .theme-pill .sw[aria-pressed="true"]{ border-color:#fff; }
+  .sw.gold{ background:#e8b13a; } .sw.cyan{ background:#28e0d4; }
+  .sw.violet{ background:#a855f7; } .sw.copper{ background:#c0764a; }
+  @media(max-width:560px){ .theme-pill .lbl{ display:none; } .theme-pill{ padding:9px 12px; gap:9px; } }
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{ opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+  @media(prefers-reduced-motion:reduce){
+    .reveal{ opacity:1; transform:none; transition:none; }
+    .scroll-hint span{ animation:none; }
+    html{ scroll-behavior:auto; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#top">AI<b>·</b>VISUAL WORKS</a>
+  <nav>
+    <a href="#works">Works</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<div class="hero" id="top">
+  <div class="wrap hero-inner reveal">
+    <div class="micro"><span class="tick"></span>AI GENERATED CINEMATIC ART</div>
+    <h1>想像を、<br>映画の<span class="accent">ワンシーン</span>に。</h1>
+    <p class="sub">AIによって生み出された、シネマティックなキャラクターアート。一枚の静止画に宿る、物語の緊張と静かな高級感を。</p>
+    <a class="cta" href="#works">View Works &rarr;</a>
+  </div>
+  <div class="scroll-hint">Scroll<span></span></div>
+</div>
+
+<!-- WORKS -->
+<section id="works">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="micro"><span class="tick"></span>Selected Works</div>
+      <h2>作品ギャラリー</h2>
+      <p>質感・光・陰影にこだわった、映画的なAIビジュアルのセレクション。カーソルを重ねると詳細が浮かび上がります。</p>
+    </div>
+
+    <div class="bento reveal">
+      <a class="card knight" href="#works" aria-label="Realm of Mystery">
+        <span class="num">01</span>
+        <img src="Photo/clean/Screenshot_20260224-232144_Facebook.jpg" alt="鎧をまとった騎士のシネマティックアート" loading="lazy" decoding="async">
+        <div class="ov"><div class="t">Realm of Mystery</div><div class="s">&#128077; 170 &middot; &#128278; 14</div></div>
+      </a>
+      <a class="card thunder" href="#works" aria-label="Blue Thunder Swordsman">
+        <span class="num">02</span>
+        <img src="Photo/clean/Screenshot_20260604-213228_Facebook.jpg" alt="青き雷を纏う剣士のシネマティックアート" loading="lazy" decoding="async">
+        <div class="ov"><div class="t">Blue Thunder Swordsman</div><div class="s">&#128077; 16万 &middot; &#128278; 1,462</div></div>
+      </a>
+      <a class="card eyes" href="#works" aria-label="Forbidden Tech 02">
+        <span class="num">03</span>
+        <img src="Photo/clean/Screenshot_20260411-160547_Facebook.jpg" alt="サイバネティックな瞳のクローズアップ" loading="lazy" decoding="async">
+        <div class="ov"><div class="t">Forbidden Tech 02</div><div class="s">&#128077; 1.2万 &middot; &#128278; 1,033</div></div>
+      </a>
+      <a class="card crimson" href="#works" aria-label="Crimson Warrior 愛">
+        <span class="num">04</span>
+        <img src="Photo/clean/Screenshot_20260530-105142_Facebook.jpg" alt="紅蓮の戦士の顔のシネマティックアート" loading="lazy" decoding="async">
+        <div class="ov"><div class="t">Crimson Warrior&#12300;愛&#12301;</div><div class="s">&#128077; 1.4万 &middot; &#128278; 638</div></div>
+      </a>
+      <a class="card pain" href="#works" aria-label="Pain Rinnegan">
+        <span class="num">05</span>
+        <img src="Photo/clean/Screenshot_20260607-230833_Facebook.jpg" alt="輪廻眼を持つキャラクターのシネマティックアート" loading="lazy" decoding="async">
+        <div class="ov"><div class="t">Pain / Rinnegan</div><div class="s">&#128077; 229 &middot; &#128172; 9</div></div>
+      </a>
+      <a class="card madara" href="#works" aria-label="Uchiha Madara">
+        <span class="num">06</span>
+        <img src="Photo/clean/Screenshot_20260530-105257_Facebook.jpg" alt="うちはマダラ風のシネマティックアート" loading="lazy" decoding="async">
+        <div class="ov"><div class="t">Uchiha Madara</div><div class="s">&#128077; 2.6万 &middot; &#128278; 2,857</div></div>
+      </a>
+      <a class="card eyecu" href="#works" aria-label="Rinnegan Close Up">
+        <span class="num">07</span>
+        <img src="Photo/clean/Screenshot_20260621_165558.jpg" alt="輪廻眼のクローズアップ" loading="lazy" decoding="async">
+        <div class="ov"><div class="t">Rinnegan &mdash; Close Up</div><div class="s">CINEMATIC</div></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head reveal" style="max-width:46em;">
+      <div class="micro"><span class="tick"></span>About</div>
+      <h2>静かな没入。<br>一点の輝き。</h2>
+      <p>ほぼ無彩色のダークベースに、ただ一色のメタリックアクセント。UIは黒に沈め、作品そのものを主役に据えています。誇張された動きや多色の氾濫を避け、映画のワンカットのような緊張と余白を大切にしました。テーマカラーは右下から切り替えできます。</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER / CONTACT -->
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand reveal">
+        <div class="micro" style="margin-bottom:14px;"><span class="tick"></span>Created with AI</div>
+        <h3>AI<b>·</b>VISUAL WORKS</h3>
+        <p>生成AIによるシネマティック・キャラクターアート。ご依頼・コラボレーションのご相談はお気軽に。</p>
+      </div>
+      <div class="foot-links reveal">
+        <a href="#" rel="noopener">Facebook</a>
+        <a href="#" rel="noopener">Instagram</a>
+        <a href="#" rel="noopener">X (Twitter)</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+    <div class="copyright">&copy; 2026 AI VISUAL WORKS. All rights reserved. &middot; Generated with AI.</div>
+  </div>
+</footer>
+
+<!-- THEME SWITCHER -->
+<div class="theme-pill" role="group" aria-label="アクセントテーマ切り替え">
+  <span class="lbl">Theme</span>
+  <button class="sw gold"   data-set="gold"   aria-label="ゴールド" aria-pressed="true"></button>
+  <button class="sw cyan"   data-set="cyan"   aria-label="シアン"   aria-pressed="false"></button>
+  <button class="sw violet" data-set="violet" aria-label="バイオレット" aria-pressed="false"></button>
+  <button class="sw copper" data-set="copper" aria-label="カッパー" aria-pressed="false"></button>
+</div>
+
+<script>
+(function(){
+  var KEY='accentTheme';
+  var root=document.documentElement;
+  var btns=document.querySelectorAll('.theme-pill .sw');
+
+  function apply(theme){
+    if(theme==='gold' || !theme){ root.removeAttribute('data-theme'); theme='gold'; }
+    else{ root.setAttribute('data-theme', theme); }
+    btns.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.set===theme ? 'true':'false'); });
+  }
+
+  var saved=null;
+  try{ saved=localStorage.getItem(KEY); }catch(e){}
+  apply(saved || 'gold');
+
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var t=b.dataset.set;
+      apply(t);
+      try{ localStorage.setItem(KEY, t); }catch(e){}
+    });
+  });
+
+  // reveal on scroll
+  var items=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+    },{ threshold:.12 });
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>

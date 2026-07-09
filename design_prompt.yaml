@@ -1,0 +1,136 @@
+# =============================================================
+#  DESIGN PROMPT — "Dark Cinematic Gallery"
+#  再利用可能なデザイン言語の抽象定義。
+#  配色・質感・雰囲気・振る舞いのみを規定し、
+#  具体的な文言・ページ構造・レイアウトは意図的に含めない。
+#  別ジャンルのサイトにもそのまま流用可能。
+#  reference_vibe: midjourney.com/home (没入型・黒基調・作品主役)
+# =============================================================
+
+meta:
+  name: dark-cinematic-gallery
+  intent: >-
+    被写体（画像・作品・プロダクト）を主役に据え、UIは黒に沈めて存在感を消し、
+    一点のメタリックなアクセントで格を与える。静かで重厚、映画的で高級感のあるトーン。
+  best_for:
+    - ビジュアル主導のポートフォリオ / ギャラリー
+    - プロダクトやブランドのローンチページ
+    - クリエイティブスタジオ / エージェンシー
+  avoid_for:
+    - 情報密度の高いダッシュボードや管理画面
+    - 明るく親しみやすさを最優先するサービス
+
+mood:
+  keywords: [cinematic, dark, premium, immersive, minimal, high-contrast, quiet-luxury, editorial]
+  emotional_target: 「作品に見入る」没入感と、静かな高級感
+  loudness: low        # UIは主張しない。饒舌にしない
+  energy: focused       # 落ち着きと集中。派手な多色は使わない
+
+color:
+  strategy: >-
+    ほぼ無彩色のダークベースに、アクセントは一色のみ。
+    アクセントは "面" ではなく "線・光・強調" として点で使う（総面積は画面の数%以内）。
+  scheme: dark-first
+  roles:
+    background:   very-dark-near-black     # 純黒よりわずかに青み/温かみを含む
+    surface:      slightly-lighter-than-bg # カード等。背景から僅かに浮く程度
+    text_primary: near-white-soft          # 純白は避け、目に優しいオフホワイト
+    text_muted:   mid-gray                 # 補助テキスト・キャプション
+    hairline:     white-at-very-low-alpha  # 境界線は極薄の白（8%前後）
+    accent:       single-metallic-hue      # 例: gold / amber。ブランドで差し替え可
+  accent_rules:
+    usage: [thin-underlines, small-icons, focus-glow, hover-emphasis, key-numerals]
+    forbid: [large-filled-blocks, multi-accent-rainbow, accent-as-background]
+  contrast: high        # 暗背景に明テキスト・発光要素で立体感
+  swap_hint: >-
+    accent を別のメタリック/ネオン（cyan, violet, copper 等）に差し替えるだけで
+    世界観を再ブランドできる。ベースの無彩色ダークは維持する。
+
+light_and_texture:
+  lighting: single-source-dramatic   # 一方向から差す光のような陰影
+  gradients:
+    - 背景から被写体を浮かせる方向性グラデーション（片側を暗く落として可読性を確保）
+    - 上下端を背景色にフェードさせ、要素をシームレスに溶かす
+  glow: subtle-accent-glow            # ホバーやフォーカスで微発光
+  grain: optional-very-subtle
+  surface_finish: matte               # 光沢は抑える。ギラつかせない
+
+typography:
+  hierarchy: strong        # 見出しと本文の差を大きく
+  display:
+    weight: bold-to-extrabold
+    case: uppercase-for-labels
+    tracking: wide-for-small-caps    # 小さいラベルは字間を広げて上質に
+    voice: confident-minimal
+  body:
+    weight: regular
+    color: muted
+    measure: comfortable-narrow      # 一行を詰め込みすぎない
+  accents_in_type:
+    - キーとなる記号/番号にアクセント色を一点だけ
+    - ラベルは短く、線（hairline）を添えてリズムを作る
+  language_support: [latin, cjk]     # 和欧混植を想定。可読性優先のゴシック系
+
+imagery:
+  role: hero                          # 画像が主役。UIは額縁
+  treatment:
+    - 被写体以外のノイズ（透かし・UI・余計な文字）は除去してクリーンに
+    - 統一トリミングで比率のばらつきを吸収し、端を揃える
+    - 暗背景と地続きになるよう縁を馴染ませる
+  framing: subject-forward-cinematic
+  crop_policy: fill-and-cover         # 枠を画像で満たす（余白を作らない）
+
+motion:
+  principle: subtle-and-purposeful    # 動きは控えめ・目的的
+  on_scroll: gentle-fade-in-up
+  on_hover:
+    - lift-slightly
+    - accent-glow-and-border
+    - image-slow-zoom
+  page_scroll: smooth
+  duration: medium                    # きびきびしすぎず、もったり過ぎず
+  easing: ease-out
+  forbid: [bouncy, flashy, rapid-blinking]
+
+spacing_rhythm:
+  density: airy                       # 余白を贅沢に取り、要素を呼吸させる
+  alignment: intentional-asymmetry-ok # 整列は保ちつつ、単調さは避ける
+  focal_points: 1-2-dominant          # 画面内に大きな主役を1〜2個作る
+  hairlines_for_structure: true       # 塗りではなく細線で区切る
+
+interaction_feel:
+  cursor: precise
+  feedback: quiet-but-clear           # 反応は分かるが騒がしくない
+  emphasis_tool: accent + glow + scale
+  states_use_accent_sparingly: true
+
+accessibility:
+  contrast_target: WCAG-AA-min
+  avoid: pure-black-on-pure-white-flip
+  motion: respect-reduced-motion
+
+theming_api:
+  # 別サイト流用時に差し替える最小変数
+  tokens:
+    - bg
+    - surface
+    - text_primary
+    - text_muted
+    - hairline
+    - accent           # ← ここを変えるだけで世界観を再ブランド
+    - accent_glow
+  rule: 構造・トーンは固定し、accent 系トークンだけを差し替えて展開する
+
+prompt_ready: >-
+  Design a dark, cinematic, image-forward website. Use a near-black desaturated
+  base with slightly-raised surfaces and hairline (very-low-alpha white) dividers.
+  Text is soft off-white with mid-gray for secondary copy. Apply exactly ONE
+  metallic accent color (e.g. gold) used sparingly as thin lines, small numerals,
+  focus glows and hover emphasis — never as large filled areas or a second accent.
+  Let clean, cover-cropped imagery be the hero, blended into the dark background
+  with directional gradients and a single dramatic light source. Typography is
+  high-contrast: bold uppercase micro-labels with wide tracking, quiet muted body
+  text. Motion is subtle and purposeful — smooth scroll, gentle fade-in-up,
+  hover lift with accent glow and slow image zoom. Airy spacing, one or two
+  dominant focal points, intentional asymmetry allowed. Premium, quiet, immersive.
+  Re-brand by swapping only the accent token; keep the neutral dark base intact.

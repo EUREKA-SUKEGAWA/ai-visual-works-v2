@@ -1,0 +1,99 @@
+# =============================================================
+#  DESIGN TOKENS — "Dark Cinematic Gallery" の具体展開
+#  design_prompt.yaml の抽象定義を、実値(HEX)に落としたバリエーション集。
+#  neutral なダークベースは共通で維持し、accent 系のみ差し替える。
+#  各テーマとも WCAG-AA を意識したコントラストで調整済み。
+# =============================================================
+
+shared_base: &base
+  # accent 以外は全テーマ共通。ここは基本いじらない。
+  bg:            "#0a0a0f"   # near-black（僅かに青み）
+  surface:       "#12121a"   # 背景から僅かに浮くカード面
+  text_primary:  "#f5f5f7"   # soft off-white
+  text_muted:    "#8a8a97"   # 補助テキスト
+  hairline:      "rgba(255,255,255,0.08)"  # 極薄の境界線
+
+themes:
+
+  # ---- 01. GOLD（原案 / quiet-luxury・重厚）----------------
+  gold:
+    <<: *base
+    mood: [premium, warm, heroic, editorial]
+    accent:       "#e8b13a"
+    accent_soft:  "#f0c96a"
+    accent_glow:  "rgba(232,177,58,0.16)"
+    accent_line:  "rgba(232,177,58,0.55)"
+    use_when: 作品ポートフォリオ、ラグジュアリー、映画的な重厚感
+
+  # ---- 02. CYBER CYAN（近未来・テック・鋭い）--------------
+  cyber_cyan:
+    <<: *base
+    bg:           "#070b10"   # ほんの少し青寄りに振ると馴染む(任意)
+    mood: [futuristic, electric, sharp, sci-fi]
+    accent:       "#28e0d4"
+    accent_soft:  "#6ff0e8"
+    accent_glow:  "rgba(40,224,212,0.18)"
+    accent_line:  "rgba(40,224,212,0.55)"
+    use_when: テック製品、AI/データ系、サイバーパンク的世界観
+
+  # ---- 03. LUXURY COPPER（成熟・上質・落ち着き）----------
+  luxury_copper:
+    <<: *base
+    bg:           "#0c0a08"   # 温かみ側のニアブラック(任意)
+    mood: [mature, refined, artisanal, calm]
+    accent:       "#c0764a"
+    accent_soft:  "#d99b76"
+    accent_glow:  "rgba(192,118,74,0.16)"
+    accent_line:  "rgba(192,118,74,0.5)"
+    use_when: クラフト/建築/フード、ハイエンドブランド、静かな高級感
+
+  # ---- 04. NEON VIOLET（アート・幻想・大胆）---------------
+  neon_violet:
+    <<: *base
+    bg:           "#0a0810"
+    mood: [artistic, dreamlike, bold, mystic]
+    accent:       "#a855f7"
+    accent_soft:  "#c68cff"
+    accent_glow:  "rgba(168,85,247,0.20)"
+    accent_line:  "rgba(168,85,247,0.55)"
+    use_when: 音楽/エンタメ、ビジュアルアート、幻想的な演出
+
+# =============================================================
+#  CSS 変数への写像（そのまま貼って :root を差し替え可能）
+# =============================================================
+css_mapping:
+  template: |
+    :root{
+      --bg:            {{bg}};
+      --panel:         {{surface}};
+      --text:          {{text_primary}};
+      --muted:         {{text_muted}};
+      --line:          {{hairline}};
+      --accent:        {{accent}};
+      --accent-soft:   {{accent_soft}};
+      --accent-glow:   {{accent_glow}};
+      --accent-line:   {{accent_line}};
+    }
+
+  example_cyber_cyan: |
+    :root{
+      --bg:            #070b10;
+      --panel:         #12121a;
+      --text:          #f5f5f7;
+      --muted:         #8a8a97;
+      --line:          rgba(255,255,255,0.08);
+      --accent:        #28e0d4;
+      --accent-soft:   #6ff0e8;
+      --accent-glow:   rgba(40,224,212,0.18);
+      --accent-line:   rgba(40,224,212,0.55);
+    }
+
+# =============================================================
+#  適用ルール（抽象定義の theming_api を踏襲）
+# =============================================================
+apply_rules:
+  - accent は「線・小アイコン・数字・フォーカス発光・ホバー強調」に限定（面で使わない）
+  - accent_glow は box-shadow のグロー、accent_line はホバー時の枠線に使う
+  - accent は 1テーマ 1色。複数アクセントの混在は禁止
+  - bg の微調整（青/温かみ寄せ）は任意。やり過ぎず near-black を保つ
+  - text_primary は純白(#fff)にしない（目の負担とギラつき回避）
