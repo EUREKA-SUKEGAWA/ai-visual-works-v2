@@ -98,13 +98,17 @@
   .bento{
     display:grid; gap:14px; grid-template-columns:repeat(4,1fr); grid-auto-rows:150px;
     grid-template-areas:
-      "knight knight thunder thunder"
-      "knight knight thunder thunder"
-      "knight knight eyes    eyes"
-      "crimson crimson pain   pain"
-      "crimson crimson pain   pain"
-      "madara  madara  pain   pain"
-      "eyecu   eyecu   eyecu  eyecu";
+      "knight      knight      thunder thunder"
+      "knight      knight      thunder thunder"
+      "knight      knight      eyes    eyes"
+      "cyberknight cyberknight pain    pain"
+      "cyberknight cyberknight pain    pain"
+      "cyberknight cyberknight pain    pain"
+      "crimson     crimson     fireeye fireeye"
+      "crimson     crimson     fireeye fireeye"
+      "madara      madara      fireeye fireeye"
+      "reaper      reaper      eyecu   eyecu"
+      "reaper      reaper      eyecu   eyecu";
   }
   .card{
     position:relative; overflow:hidden; border-radius:10px; border:1px solid var(--line);
@@ -142,6 +146,8 @@
   .card.eyes{ grid-area:eyes; } .card.crimson{ grid-area:crimson; }
   .card.pain{ grid-area:pain; } .card.madara{ grid-area:madara; }
   .card.eyecu{ grid-area:eyecu; }
+  .card.cyberknight{ grid-area:cyberknight; } .card.fireeye{ grid-area:fireeye; }
+  .card.reaper{ grid-area:reaper; }
 
   @media(max-width:900px){
     .bento{ grid-template-columns:repeat(2,1fr); grid-template-areas:none; grid-auto-rows:190px; }
@@ -240,23 +246,38 @@
         <img src="Photo/clean/Screenshot_20260411-160547_Facebook.jpg" alt="サイバネティックな瞳のクローズアップ" loading="lazy" decoding="async">
         <div class="ov"><div class="t">Forbidden Tech 02</div><div class="s">&#128077; 1.2万 &middot; &#128278; 1,033</div></div>
       </a>
-      <a class="card crimson" href="#works" aria-label="Crimson Warrior 愛">
+      <a class="card cyberknight" href="#works" aria-label="Dark Knight">
         <span class="num">04</span>
-        <img src="Photo/clean/Screenshot_20260530-105142_Facebook.jpg" alt="紅蓮の戦士の顔のシネマティックアート" loading="lazy" decoding="async">
-        <div class="ov"><div class="t">Crimson Warrior&#12300;愛&#12301;</div><div class="s">&#128077; 1.4万 &middot; &#128278; 638</div></div>
+        <img src="Photo/clean/Screenshot_20260224-232112_Facebook.jpg" alt="青く発光するダークナイトのシネマティックアート" loading="lazy" decoding="async">
+        <div class="ov"><div class="t">Dark Knight</div><div class="s">&#128077; 170 &middot; &#128278; 14</div></div>
       </a>
       <a class="card pain" href="#works" aria-label="Pain Rinnegan">
         <span class="num">05</span>
         <img src="Photo/clean/Screenshot_20260607-230833_Facebook.jpg" alt="輪廻眼を持つキャラクターのシネマティックアート" loading="lazy" decoding="async">
         <div class="ov"><div class="t">Pain / Rinnegan</div><div class="s">&#128077; 229 &middot; &#128172; 9</div></div>
       </a>
-      <a class="card madara" href="#works" aria-label="Uchiha Madara">
+      <a class="card crimson" href="#works" aria-label="Crimson Warrior 愛">
         <span class="num">06</span>
+        <img src="Photo/clean/Screenshot_20260530-105142_Facebook.jpg" alt="紅蓮の戦士の顔のシネマティックアート" loading="lazy" decoding="async">
+        <div class="ov"><div class="t">Crimson Warrior&#12300;愛&#12301;</div><div class="s">&#128077; 1.4万 &middot; &#128278; 638</div></div>
+      </a>
+      <a class="card fireeye" href="#works" aria-label="Burning Sharingan">
+        <span class="num">07</span>
+        <img src="Photo/clean/Screenshot_20260121-172433_Facebook.jpg" alt="炎に包まれた写輪眼のクローズアップ" loading="lazy" decoding="async">
+        <div class="ov"><div class="t">Burning Sharingan</div><div class="s">&#128077; 8万 &middot; &#128278; 5,147</div></div>
+      </a>
+      <a class="card madara" href="#works" aria-label="Uchiha Madara">
+        <span class="num">08</span>
         <img src="Photo/clean/Screenshot_20260530-105257_Facebook.jpg" alt="うちはマダラ風のシネマティックアート" loading="lazy" decoding="async">
         <div class="ov"><div class="t">Uchiha Madara</div><div class="s">&#128077; 2.6万 &middot; &#128278; 2,857</div></div>
       </a>
+      <a class="card reaper" href="#works" aria-label="Cyber Reaper">
+        <span class="num">09</span>
+        <img src="Photo/clean/Screenshot_20260224-232134_Facebook.jpg" alt="炎の大鎌と赤い月を背にしたサイバー死神のシネマティックアート" loading="lazy" decoding="async">
+        <div class="ov"><div class="t">Cyber Reaper</div><div class="s">&#128077; 170 &middot; &#128278; 14</div></div>
+      </a>
       <a class="card eyecu" href="#works" aria-label="Rinnegan Close Up">
-        <span class="num">07</span>
+        <span class="num">10</span>
         <img src="Photo/clean/Screenshot_20260621_165558.jpg" alt="輪廻眼のクローズアップ" loading="lazy" decoding="async">
         <div class="ov"><div class="t">Rinnegan &mdash; Close Up</div><div class="s">CINEMATIC</div></div>
       </a>
